@@ -73,7 +73,7 @@ def create_table(name: str, table: list, header: bool = True):
 
 
 def bulk_insert(name: str, table: list, header: bool = True):
-    if header:
+    if not header:
         table.pop(0)
     statement = []
     statement.append("INSERT INTO")

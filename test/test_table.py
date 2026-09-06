@@ -85,9 +85,9 @@ class TableTest(unittest.TestCase):
         expected = ("INSERT INTO data VALUES ( '1' , '2' , '3' , NULL ) "
                     ", ( '4' , '5.5' , '6.6' , NULL ) , ( '7' , '8' , "
                     "'A' , NULL ) , ( NULL , NULL , NULL , NULL ) ;")
-        observed = bulk_insert("data", self.data, header=False)
+        observed = bulk_insert("data", self.data, header=True)
         self.assertEqual(expected, observed)
 
         expected = "INSERT INTO data_h VALUES ( '1' , '5.5' , 'A' , NULL ) ;"
-        observed = bulk_insert("data_h", self.data_h)
+        observed = bulk_insert("data_h", self.data_h, header=False)
         self.assertEqual(expected, observed)

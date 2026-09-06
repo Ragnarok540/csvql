@@ -48,6 +48,7 @@ def _drop(args):
             print(f"{table} dropped")
 
 
+# TODO sqlite3.OperationalError: table shop already exists
 def _import(args):
     if args.verbose:
         print(f"connected to {args.connect}...")

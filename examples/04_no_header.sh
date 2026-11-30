@@ -2,13 +2,13 @@
 # CSV file with no header example
 
 # Read file and import data into table
-csvql --verbose --header import shops_nh.csv shop
+python3 ../csvql.py --verbose --header import shops_nh.csv shop
 
 # Describe tables
-csvql desc shop
+python3 ../csvql.py desc shop
 
 # Query and show results
-csvql --verbose query "select * from shop"
+python3 ../csvql.py --verbose query "select * from shop"
 
 # Drop tables
-csvql drop shop
+python3 ../csvql.py drop shop

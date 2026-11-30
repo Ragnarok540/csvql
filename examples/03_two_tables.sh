@@ -2,17 +2,17 @@
 # two or more CSV files example
 
 # Read files and import data into tables
-csvql --verbose import shops.csv shop
-csvql --verbose import products.csv product
+python3 ../csvql.py --verbose import shops.csv shop
+python3 ../csvql.py --verbose import products.csv product
 
 # Print table names
-csvql tables
+python3 ../csvql.py tables
 
 # Describe tables
-csvql desc shop product
+python3 ../csvql.py desc shop product
 
 # Query and show results
-csvql query "select s.name as shop,
+python3 ../csvql.py query "select s.name as shop,
                     p.name as product,
                     p.price
                from shop s,
@@ -21,4 +21,4 @@ csvql query "select s.name as shop,
            order by p.price desc"
 
 # Drop tables
-csvql drop shop product
+python3 ../csvql.py drop shop product

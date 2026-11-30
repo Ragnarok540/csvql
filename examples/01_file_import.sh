@@ -2,13 +2,13 @@
 # CSV file importing example
 
 # Read file and import data into table
-csvql --verbose import shops.csv shop
+python3 ../csvql.py --verbose import shops.csv shop
 
 # Describe table
-csvql desc shop
+python3 ../csvql.py desc shop
 
 # Query table and show results
-csvql --verbose query "select * from shop"
+python3 ../csvql.py --verbose query "select * from shop"
 
 # Drop table
-csvql drop shop
+python3 ../csvql.py drop shop

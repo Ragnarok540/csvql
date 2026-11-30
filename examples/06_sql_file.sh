@@ -2,17 +2,17 @@
 # SQL file query example
 
 # Read files and import data into tables
-csvql --verbose import shops.csv shop
-csvql --verbose import products.csv product
+python3 ../csvql.py --verbose import shops.csv shop
+python3 ../csvql.py --verbose import products.csv product
 
 # Print table names
-csvql tables
+python3 ../csvql.py tables
 
 # Describe tables
-csvql desc shop product
+python3 ../csvql.py desc shop product
 
 # Query and show results
-csvql --sql-file query_count.sql query ""
+python3 ../csvql.py --sql-file query_count.sql query ""
 
 # Drop tables
-csvql drop shop product
+python3 ../csvql.py drop shop product

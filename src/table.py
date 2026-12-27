@@ -1,4 +1,5 @@
 import sys
+import unicodedata
 
 
 def type_value(value) -> str:
@@ -98,18 +99,62 @@ def bulk_insert(name: str, table: list, header: bool = True):
     return " ".join(statement)
 
 
-def print_table(table: list, header: bool = True, maxr: int = sys.maxsize):
+def _cell(value):
+    """Escape control characters so each result occupies one terminal line."""
+    text = "NULL" if value is None else str(value)
+    if text.isprintable():
+        return text
+    return "".join(c if c.isprintable() else repr(c)[1:-1] for c in text)
+
+
+def _width(text):
+    """Count terminal columns, allowing for wide characters and accents."""
+    if text.isascii():
+        return len(text)
+    return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1
+               for c in text if not unicodedata.combining(c))
+
+
+def _pretty_row(row, widths):
+    """Right-align numbers and left-align other values."""
+    cells = []
+    for value, width in zip(row, widths):
+        text = _cell(value)
+        pad = " " * (width - _width(text))
+        cells.append(pad + text if isinstance(value, (int, float)) else text + pad)
+    return "| " + " | ".join(cells) + " |"
+
+
+def _print_pretty(rows, header):
+    """Size columns from the visible rows and optional headings."""
     if header:
-        try:
-            print(table[0].keys())
-        except Exception:
-            raise
-    counter = 0
-    for row in table:
-        try:
-            print(list(row))
-        except Exception:
-            raise
-        counter = counter + 1
-        if counter >= maxr:
-            break
+        widths = [_width(_cell(key)) for key in rows[0].keys()]
+    else:
+        widths = [0] * len(rows[0])
+    for row in rows:
+        for i, value in enumerate(row):
+            widths[i] = max(widths[i], _width(_cell(value)))
+
+    border = "+" + "+".join("-" * (width + 2) for width in widths) + "+"
+    print(border)
+    if header:
+        print(_pretty_row(rows[0].keys(), widths))
+        print(border)
+    for row in rows:
+        print(_pretty_row(row, widths))
+    print(border)
+
+
+def print_table(table: list, header: bool = True, maxr: int = sys.maxsize,
+                pretty: bool = False):
+    """Print at most maxr rows in the requested format."""
+    if not table or maxr <= 0:
+        return
+    rows = table[:maxr] if maxr < len(table) else table
+    if pretty:
+        _print_pretty(rows, header)
+        return
+    if header:
+        print(rows[0].keys())
+    for row in rows:
+        print(list(row))

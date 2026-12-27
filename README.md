@@ -32,6 +32,31 @@ python3 ./csvql.py -h
 
 See ``examples`` folder for common and advanced use cases
 
+## Pretty-print query results
+
+Use `query --pretty` to align columns in the terminal. For example, from
+the project root with a fresh database:
+
+```sh
+python3 ./csvql.py import examples/shops.csv shop
+python3 ./csvql.py query --pretty -r 2 "SELECT id, name, city FROM shop ORDER BY id"
+```
+
+```text
++----+------------+------------+
+| id | name       | city       |
++----+------------+------------+
+|  1 | Toys R Us  | Washington |
+|  2 | RadioShack | Boston     |
++----+------------+------------+
+4 rows in result
+2 rows shown
+```
+
+Only the displayed rows affect column widths. Use `--all` to show every
+row, or put `-H` or `-q` before `query` to hide the header or row counts.
+Without `--pretty`, `query` still prints lists.
+
 # Related Projects
 
 - [q](https://github.com/harelba/q)

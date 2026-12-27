@@ -69,17 +69,12 @@ def _import(args):
 
 def _query(args):
     result = _exec(args)
-
-    if args.all:
-        print_table(result, header=args.header)
-        if not args.quiet:
-            print(f"{len(result)} rows in result")
-    else:
-        print_table(result, header=args.header, maxr=args.num_rows)
-        if not args.quiet:
-            print(f"""{len(result)} rows in result""")
-            if len(result) > args.num_rows:
-                print(f"""{args.num_rows} rows shown""")
+    limit = len(result) if args.all else max(0, args.num_rows)
+    print_table(result, header=args.header, maxr=limit, pretty=args.pretty)
+    if not args.quiet:
+        print(f"{len(result)} rows in result")
+        if len(result) > limit:
+            print(f"{limit} rows shown")
 
 
 def _tables(args):
@@ -176,6 +171,8 @@ def main():
                                               result on the screen""")
     parser_query.add_argument("sql_query",
                               help="""select SQL statement""")
+    parser_query.add_argument("--pretty", action="store_true",
+                              help="print the result as an aligned table")
     parser_query.set_defaults(func=_query)
 
     group_r_a = parser_query.add_mutually_exclusive_group()
